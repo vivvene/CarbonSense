@@ -1,244 +1,374 @@
-# 🌿 CarbonSense — Measure Less. Understand More. Act Smarter.
-
-### 🌍 Carbon Footprint Calculator & Sustainability Insights Platform
-
-**CarbonSense** is an Environmental Studies project that helps individuals and campus communities understand their carbon footprint through emission calculations, interactive dashboards, personalized recommendations, and a what-if reduction simulator.
+# 🌱 CarbonSense
+### *Measure less. Understand more. Act smarter.*
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Project-Environmental%20Sustainability-2E7D32?style=for-the-badge" alt="Environmental Sustainability" />
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-43A047?style=for-the-badge" alt="Frontend" />
-  <img src="https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-388E3C?style=for-the-badge" alt="Backend" />
-  <img src="https://img.shields.io/badge/Status-Academic%20Prototype-66BB6A?style=for-the-badge" alt="Academic Prototype" />
+  <img src="https://img.shields.io/badge/CarbonSense-Sustainability%20Platform-278653?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Machine%20Learning-Random%20Forest-3A8D5D?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Prototype-6B9B78?style=for-the-badge" />
 </p>
+
+CarbonSense is a web-based carbon footprint monitoring and analysis platform designed to help individuals and educational institutions understand their environmental impact through electricity consumption tracking, carbon emission calculations, data visualization, and predictive analytics.
+
+The platform combines a carbon footprint calculator, campus-level monitoring, simulated sensor data, and machine-learning-based electricity forecasting in one application.
 
 ---
 
-## 🍃 Why CarbonSense?
+## 🌿 Problem Statement
 
-Understanding your carbon footprint is the first step towards reducing it.
+Carbon emissions are often difficult to understand and monitor because consumption data is scattered, environmental impact is not always visible, and users lack accessible tools to identify patterns and make informed decisions.
 
-CarbonSense transforms everyday electricity and transportation data into understandable emission estimates, helping users identify major contributors and explore practical ways to reduce their impact.
+CarbonSense addresses this challenge by converting electricity and activity data into understandable carbon metrics, visual dashboards, and actionable sustainability insights.
 
-**Our mission:** Make carbon awareness measurable, understandable, and actionable.
+## 💡 Key Features
 
-## ✨ Key Features
+### 1. Individual Carbon Footprint Calculator
+- Calculate carbon emissions based on user activity.
+- Estimate emissions from electricity consumption and transportation.
+- Display calculated carbon footprint in kg CO₂.
 
-| Feature                        | Description                                                                                             |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| 🧍 **Individual Calculator**   | Estimate emissions from electricity consumption and transportation.                                     |
-| 🏫 **Campus Calculator**       | Estimate campus emissions using electricity use, commuter counts, travel distances, and operating days. |
-| 📊 **Emission Dashboard**      | Visualize total emissions and electricity versus transportation contributions.                          |
-| 🌱 **Smart Recommendations**   | Identify significant emission sources and display reduction suggestions.                                |
-| 🔄 **What-If Simulator**       | Explore how hypothetical reductions could change total emissions.                                       |
-| ⚙️ **Backend Calculation API** | Centralize emission calculations, validate inputs, and return structured results.                       |
+### 2. Campus Monitoring Dashboard
+- Monitor campus electricity consumption.
+- View consumption and carbon emission statistics.
+- Analyze historical readings across three time ranges:
+  - Last 24 Hours
+  - Last 7 Days
+  - Last 30 Days
+- Visualize consumption trends through graphs and charts.
 
-## 🖥️ How It Works
+### 3. Sensor-Based Monitoring
+- Store and retrieve electricity sensor readings.
+- Generate simulated real-time readings.
+- Generate historical simulated readings for analysis and forecasting.
+- Maintain timestamps and data-source information for readings.
 
-```text
-       🌍 USER INPUT
-             |
-             v
-  Electricity + Transportation
-             |
-             v
-    ⚙️ CarbonSense API
-       Node.js + Express
-             |
-             v
-    🌱 Emission Calculator
-             |
-             v
-  ┌──────────┼───────────┐
-  v          v           v
-📊 Dashboard 🌿 Insights 🔄 Simulator
-```
+**Note:** Sensor readings in the current prototype are simulated. The backend supports an `iot` source designation, but this project does not claim deployment of physical IoT hardware.
 
-The frontend collects activity data and sends it to the backend. The backend applies configured emission factors and returns the calculation breakdown. The frontend then presents the results through the dashboard, recommendations, and simulator.
+### 4. Carbon Analytics
+- Calculate total electricity consumption.
+- Estimate associated carbon emissions.
+- Analyze average, maximum, and minimum consumption.
+- Present campus-level environmental statistics.
+
+### 5. Machine Learning-Based Forecasting
+CarbonSense integrates a separate Python-based ML service to forecast campus electricity consumption for the next 24 hours.
+
+The forecasting pipeline uses:
+- Random Forest Regression.
+- Time-based features such as hour and day of the week.
+- Previous-hour consumption (`lag_1`).
+- Previous-day consumption (`lag_24`).
+- Previous 24-hour average consumption (`rolling_24`).
+- Recursive multi-step prediction for generating a 24-hour forecast.
+
+**Training data disclaimer:** The current model is trained using a generated synthetic dataset representing hourly campus electricity consumption over 30 days. It is intended for prototype development and demonstration, not as a validated model of actual campus energy usage.
+
+Forecasting requires at least 24 consecutive, complete hourly observations. The backend currently identifies a complete hour using 60 sensor readings.
+
+### 6. Sustainability Recommendations and What-If Analysis
+- Present sustainability-oriented recommendations.
+- Help users understand the potential impact of consumption changes.
+- Support more informed energy-use decisions.
+
+---
 
 ## 🛠️ Technology Stack
 
-<p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js" />
-</p>
+| Component | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Machine Learning | Python, Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| ML API | FastAPI, Uvicorn |
+| API Communication | REST APIs, HTTP Requests |
+| Version Control | Git, GitHub |
 
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Node.js and Express.js
-- **API:** REST endpoints with JSON request and response bodies
-- **Development:** Visual Studio Code, Git, and GitHub
+---
 
-## 🏗️ Project Structure
+## 🏗️ System Architecture
+
+CarbonSense follows a modular architecture consisting of three main components:
+
+**1. Frontend**
+- Provides the user interface.
+- Displays calculators, dashboards, charts, and forecasts.
+- Communicates with the backend through API requests.
+
+**2. Backend**
+- Built using Node.js and Express.js.
+- Handles carbon calculations and sensor operations.
+- Stores and retrieves readings through MongoDB.
+- Aggregates hourly electricity consumption.
+- Communicates with the ML forecasting service.
+
+**3. Machine Learning Service**
+- Built using Python and FastAPI.
+- Loads the trained Random Forest model.
+- Accepts historical electricity readings.
+- Returns the next 24 hours of predicted consumption.
+
+### Forecasting Workflow
+
+```text
+Simulated / Recorded Sensor Readings
+                 |
+                 v
+          MongoDB Database
+                 |
+                 v
+       Hourly Data Aggregation
+                 |
+                 v
+        Node.js Backend API
+                 |
+                 v
+          FastAPI ML Service
+                 |
+                 v
+       Random Forest Regressor
+                 |
+                 v
+       Next 24-Hour Forecast
+                 |
+                 v
+          Campus Dashboard
+```
+
+---
+
+## 📂 Project Structure
 
 ```text
 CarbonSense/
+│
 ├── backend/
 │   ├── controllers/
-│   │   └── carbonController.js
-│   ├── data/
-│   │   └── emissionFactors.js
 │   ├── routes/
-│   │   └── carbonRoutes.js
-│   ├── utils/
-│   │   └── carbonCalculator.js
-│   ├── server.js
-│   ├── package.json
-│   └── package-lock.json
+│   ├── models/
+│   ├── services/
+│   ├── config/
+│   ├── data/
+│   └── server.js
 │
 ├── frontend/
-│   ├── index.html
-│   └── js/
-│       ├── calculator.js
-│       ├── dashboard.js
-│       ├── main.js
-│       ├── recommendations.js
-│       ├── simulator.js
-│       ├── validation.js
-│       └── script.js
+│
+├── ml/
+│   ├── data/
+│   ├── models/
+│   ├── main.py
+│   ├── train.py
+│   ├── predict.py
+│   ├── test_api.py
+│   ├── requirements.txt
+│   └── README.md
 │
 └── README.md
 ```
 
+---
+
+## ⚙️ Machine Learning Setup
+
+The ML service is maintained separately from the Node.js backend.
+
+### 1. Navigate to the ML directory
+
+```bash
+cd ml
+```
+
+### 2. Install Python dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Train the forecasting model
+
+```bash
+python train.py
+```
+
+This generates a synthetic electricity-consumption dataset and saves the trained model under:
+
+```text
+ml/
+├── data/
+│   └── synthetic_electricity.csv
+└── models/
+    └── forecast_model.pkl
+```
+
+### 4. Start the ML service
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+The service will be available at:
+
+```text
+http://localhost:8000
+```
+
+FastAPI interactive API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+The backend must be configured with `ML_SERVICE_URL` pointing to the running ML service.
+
+---
+
+## 🔌 API Documentation
+
+The following endpoints are exposed by the backend.
+
+### Carbon Calculation
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/carbon/calculate` | Calculate carbon emissions |
+
+### Sensor Operations
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/sensors/` | Save a sensor reading |
+| POST | `/api/sensors/simulate` | Generate simulated readings |
+| POST | `/api/sensors/generate-history/:campusId` | Generate historical simulated readings |
+| GET | `/api/sensors/:campusId` | Retrieve campus sensor readings |
+| GET | `/api/sensors/analytics/:campusId` | Retrieve campus consumption and carbon analytics |
+| GET | `/api/sensors/hourly/:campusId` | Retrieve hourly electricity consumption |
+| GET | `/api/sensors/forecast/:campusId` | Generate a 24-hour electricity forecast |
+
+### Useful Query Parameters
+
+**Campus readings**
+
+```text
+GET /api/sensors/TIU_001?range=24h
+GET /api/sensors/TIU_001?range=7d
+GET /api/sensors/TIU_001?range=30d
+```
+
+Supported ranges: `24h`, `7d`, and `30d`.
+
+**Hourly readings**
+
+```text
+GET /api/sensors/hourly/TIU_001?hours=168
+```
+
+**Electricity forecast**
+
+```text
+GET /api/sensors/forecast/TIU_001?hours=168
+```
+
+The forecast endpoint uses complete hourly observations from the requested historical period and returns predictions for the next 24 hours.
+
+### ML Service Endpoint
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Check ML service health |
+| POST | `/forecast` | Generate the next 24-hour electricity forecast |
+
+Example request structure:
+
+```json
+{
+  "history": [
+    {
+      "timestamp": "2026-10-01T00:00:00",
+      "consumption_kwh": 35.5
+    }
+  ]
+}
+```
+
+The actual forecast request must contain at least 24 consecutive hourly observations.
+
+---
+
+## ♻️ Electricity Emission Factor
+
+CarbonSense uses an electricity emission factor of:
+
+| Parameter | Emission Factor |
+|---|---:|
+| Electricity | 0.675 kg CO₂/kWh |
+
+Other transportation emission factors are maintained in the backend configuration.
+
+---
+
 ## 🚀 Getting Started
 
-### Prerequisites
+To run the complete application locally:
 
-- Node.js and npm
-- A modern web browser
-- Visual Studio Code (recommended)
-
-### 1️⃣ Clone the repository
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/vivvene/CarbonSense.git
+```
+
+2. Navigate into the project:
+
+```bash
 cd CarbonSense
 ```
 
-### 2️⃣ Install backend dependencies
+3. Install the backend dependencies from the `backend` directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-### 3️⃣ Start the backend
+4. Configure the required environment variables for the backend, including the MongoDB connection and ML service URL, according to the backend configuration.
 
-```bash
-npm run dev
-```
+5. Start the backend using the start script defined in its `package.json`.
 
-If the development script is not configured, use `npm start` instead.
+6. Set up and start the ML service by following the Machine Learning Setup instructions above.
 
-The backend runs on:
+7. Open the frontend using the project's configured frontend setup.
 
-`http://localhost:5000`
-
-### 4️⃣ Launch the frontend
-
-Open `frontend/index.html` using the VS Code Live Server extension.
-
-Keep the backend running while using the calculator. The frontend communicates with the local backend API.
-
-## 🔌 Backend API
-
-### `POST /api/carbon/calculate`
-
-Calculates electricity and transportation emissions.
-
-**Example request:**
-
-```json
-{
-  "electricityKwh": 100,
-  "transport": [
-    {
-      "mode": "bus",
-      "distanceKm": 220
-    }
-  ]
-}
-```
-
-**Example response:**
-
-```json
-{
-  "success": true,
-  "emissionBreakdown": {
-    "electricityEmissions": 67.5,
-    "transportEmissions": 3.33542,
-    "totalEmissions": 70.83542
-  },
-  "unit": "kg CO2"
-}
-```
-
-The response above illustrates the principal calculation fields; the actual API also returns input data and a transportation breakdown.
-
-Additional endpoints:
-
-- `GET /api/health` — basic server health check
-- `GET /api/project` — project information
-- `GET /api/test` — basic API test endpoint
-
-## 🌎 Emission Factors & Sustainability Data
-
-CarbonSense uses configured operational emission factors to estimate the carbon impact of selected activities.
-
-| Activity       |   Factor | Unit                         |
-| -------------- | -------: | ---------------------------- |
-| ⚡ Electricity |    0.675 | kg CO₂/kWh                   |
-| 🚌 Bus         | 0.015161 | kg CO₂/passenger-km          |
-| 🚗 Petrol car  |    0.127 | kg CO₂/km                    |
-| 🛵 Two-wheeler |   0.0319 | kg CO₂/km                    |
-| 🚶 Walking     |        0 | kg direct operational CO₂/km |
-| 🚲 Cycling     |        0 | kg direct operational CO₂/km |
-
-**Data references:** Central Electricity Authority (CEA), grid-emission-factor reference for FY 2025–26, version 22; India GHG Program, 2015 road-transport reference factors.
-
-These factors depend on their source assumptions and applicable vehicle categories. They are intended for prototype-level estimates, not a complete life-cycle assessment.
-
-> ⚠️ **Current limitation:** Verified factors are not yet configured for diesel cars, auto-rickshaws, and metro travel. The backend rejects positive-distance calculations for these modes rather than inventing emission values.
-
-## 🧪 Validation & Reliability
-
-The backend includes input validation for electricity consumption, transportation distances, and supported transport modes. Unavailable factors are rejected instead of silently producing misleading results.
-
-## 🌱 What Makes CarbonSense Different?
-
-- **Two use cases, one calculation system:** individual and campus-level estimation.
-- **Beyond numbers:** visual breakdowns and recommendations help explain the results.
-- **Action-oriented exploration:** the simulator lets users investigate potential reductions.
-- **Transparent assumptions:** configured emission factors and known limitations are documented.
-
-## 👥 Our Team
-
-Developed as an Environmental Studies project at **Techno India University**.
-
-| Team member       | Responsibility                        |
-| ----------------- | ------------------------------------- |
-| **Shreya Halder** | Backend development & API integration |
-| **Suhana**        | Frontend development                  |
-| **Ayusi**         | Carbon data & sustainability research |
-| **Disha**         | Recommendations & quality assurance   |
-
-## 🔮 Future Scope
-
-- Expand verified emission-factor coverage.
-- Improve error messages and transport-mode validation.
-- Add data persistence and historical comparisons.
-- Explore campus-wide reporting and richer sustainability insights.
-- Deploy the prototype for broader demonstration.
-
-## 📌 Project Status
-
-CarbonSense is an academic prototype with a connected frontend and backend calculation API. Its current scope focuses on carbon estimation, visualization, recommendations, and reduction simulation.
+**Note:** The backend, database, frontend, and ML service must be configured and running for all integrated features to work.
 
 ---
 
-<p align="center">
-  <strong>🌿 CarbonSense</strong><br/>
-  <em>Measure less. Understand more. Act smarter.</em>
-</p>
+## 🔮 Future Scope
+
+- Integration with physical IoT energy meters and sensors.
+- Model training using actual campus electricity-consumption data.
+- Improved forecasting through larger historical datasets.
+- More detailed campus-wise and building-wise analytics.
+- Enhanced sustainability recommendations.
+- Expanded carbon tracking across additional activity categories.
+
+---
+
+## 👥 Team CarbonSense
+
+| Team Member | Contribution |
+|---|---|
+| Shreya Halder | Backend Development & API Integration |
+| Suhana Chakrabarti | Frontend Development |
+| Ayusi Jaiswal | Carbon Data & Sustainability Research |
+| Disha Saha | Recommendations & Quality Assurance |
+
+---
+
+## 🌎 Project Objective
+
+CarbonSense aims to make environmental impact easier to measure, understand, and act upon by combining carbon footprint calculations, consumption monitoring, data analytics, and predictive insights.
+
+### *Measure less. Understand more. Act smarter.* 🌱
+
+---
+
+*Developed as an Environmental Studies (EVS) project at Techno India University.*
